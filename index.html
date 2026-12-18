@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0e">
+  <meta name="description" content="QUANX STUDIOS engineers software, web, mobile, AI, and growth solutions for ambitious businesses.">
+  <title>QUANX STUDIOS — Engineering the Digital Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0c0e;
+      --panel: #14161a;
+      --bone: #ede9e1;
+      --muted: #b9bcc0;
+      --amber: #ff9a3d;
+      --line: rgba(237, 233, 225, .14);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--bone);
+      font: 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 22%, rgba(255,154,61,.11), transparent 34rem),
+        radial-gradient(ellipse at 20% 65%, rgba(185,188,192,.06), transparent 30rem);
+      content: "";
+      pointer-events: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    ::selection { color: var(--bone); background: rgba(255,154,61,.32); }
+    .wrap { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+    .mono { font: 11px/1.5 var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+    .muted { color: var(--muted); }
+    .amber { color: var(--amber); }
+    .eyebrow { color: var(--amber); }
+    .serif { font-family: var(--serif); font-weight: 400; }
+    .section { padding-block: 112px; }
+    .section-head { max-width: 720px; margin-bottom: 42px; }
+    .section-head h2, .page-title {
+      margin: 10px 0 14px;
+      font: 400 clamp(2.8rem, 7vw, 5.6rem)/.98 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .section-head p { max-width: 600px; color: var(--muted); }
+    .topbar {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      height: 70px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11,12,14,.82);
+      backdrop-filter: blur(16px);
+    }
+    .nav { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+    .brand strong { font: 500 21px var(--serif); letter-spacing: .22em; }
+    .brand span { color: var(--amber); }
+    .navlinks { display: flex; align-items: center; gap: 28px; }
+    .navlinks a { color: var(--muted); }
+    .navlinks a:hover, .navlinks a:focus-visible { color: var(--bone); }
+    .navlinks a, .nav-action { font: 10px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-action, .menu-toggle {
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      background: transparent;
+      cursor: pointer;
+    }
+    .menu-toggle { display: none; }
+    .hero {
+      min-height: 100svh;
+      padding: 145px 0 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-meta, .hero-foot { display: flex; justify-content: space-between; gap: 24px; color: var(--muted); }
+    .hero-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px); align-items: end; gap: 50px; padding-block: 70px; }
+    h1 { margin: 0; font: 300 clamp(4rem, 11vw, 9.5rem)/.85 var(--serif); letter-spacing: -.045em; }
+    h1 span { color: var(--amber); font-style: italic; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-copy p { margin: 0 0 25px; color: var(--muted); }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 19px;
+      border: 1px solid var(--line);
+      background: transparent;
+      font-size: 13px;
+      transition: border-color .2s, color .2s, background .2s, transform .2s;
+      cursor: pointer;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--amber); }
+    .button.primary { border-color: var(--bone); background: var(--bone); color: var(--bg); }
+    .button.primary:hover { border-color: var(--amber); background: var(--amber); }
+    .hero-art {
+      position: absolute;
+      z-index: -1;
+      top: 21%;
+      right: max(4vw, calc((100vw - 1300px)/2));
+      width: min(43vw, 550px);
+      aspect-ratio: 1;
+      opacity: .8;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      inset: 12%;
+      border: 1px solid rgba(237,233,225,.42);
+      border-radius: 50%;
+      box-shadow: inset 0 0 60px rgba(255,154,61,.08), 0 0 70px rgba(255,154,61,.08);
+      animation: orbit 28s linear infinite;
+    }
+    .orb::before, .orb::after { position: absolute; inset: 13%; border: 1px solid rgba(185,188,192,.3); border-radius: 50%; content: ""; }
+    .orb::before { transform: rotateX(68deg) rotateZ(27deg); }
+    .orb::after { inset: 25%; border-color: rgba(255,154,61,.6); transform: rotateY(68deg) rotateZ(-24deg); }
+    .orb-core {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 18%; aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffe1c1, var(--amber) 35%, #57321c 75%);
+      box-shadow: 0 0 55px rgba(255,154,61,.6);
+      transform: translate(-50%,-50%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @keyframes pulse { 50% { box-shadow: 0 0 90px rgba(255,154,61,.75); } }
+    .hero-foot { border-top: 1px solid var(--line); padding-top: 17px; }
+    .statement { min-height: 50vh; display: grid; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .statement p { max-width: 960px; font: 400 clamp(2rem, 5vw, 4.4rem)/1.08 var(--serif); letter-spacing: -.02em; }
+    .grid { display: grid; gap: 16px; }
+    .services-grid { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      border: 1px solid var(--line);
+      background: rgba(20,22,26,.76);
+      padding: 26px;
+      transition: transform .24s, border-color .24s;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(237,233,225,.35); }
+    .card-top { display: flex; justify-content: space-between; gap: 12px; }
+    .card h3 { margin: 16px 0 8px; font: 500 27px/1.05 var(--serif); }
+    .card p { color: var(--muted); font-size: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+    .tag { padding: 5px 8px; border: 1px solid var(--line); color: var(--muted); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .principles .card { min-height: 190px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font: 10px var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .filter.active, .filter:hover { border-color: var(--amber); color: var(--bone); }
+    .project-grid { grid-template-columns: repeat(3, 1fr); }
+    .project { display: flex; flex-direction: column; min-height: 265px; }
+    .project .button { align-self: flex-start; margin-top: auto; }
+    .process-grid { grid-template-columns: repeat(3, 1fr); }
+    .contact-section { border-top: 1px solid var(--line); }
+    .contact-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 54px; align-items: start; }
+    .contact-details { display: grid; gap: 10px; margin-top: 25px; }
+    .contact-details a { padding: 17px; border: 1px solid var(--line); }
+    .contact-details a:hover { border-color: var(--amber); }
+    form { display: grid; gap: 16px; padding: 28px; border: 1px solid var(--line); background: rgba(20,22,26,.75); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: grid; gap: 7px; color: var(--muted); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 0;
+      outline: none;
+      background: var(--bg);
+      color: var(--bone);
+      font: 14px var(--sans);
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--amber); }
+    textarea { min-height: 130px; resize: vertical; }
+    .form-message { min-height: 20px; color: var(--amber); font-size: 13px; }
+    footer { border-top: 1px solid var(--line); padding: 30px 0; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); }
+    .menu-panel {
+      display: none;
+      position: fixed;
+      z-index: 19;
+      inset: 70px 0 0;
+      padding: 25px 24px 40px;
+      overflow: auto;
+      background: rgba(11,12,14,.98);
+    }
+    .menu-panel.open { display: block; }
+    .menu-panel a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font: 400 42px var(--serif); }
+    dialog {
+      width: min(620px, calc(100% - 32px));
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--bone);
+    }
+    dialog::backdrop { background: rgba(3,4,5,.82); backdrop-filter: blur(8px); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; }
+    .icon-button { border: 0; background: transparent; color: var(--muted); font-size: 23px; cursor: pointer; }
+    @media (max-width: 900px) {
+      .navlinks { display: none; }
+      .menu-toggle { display: inline-block; }
+      .hero-content { grid-template-columns: 1fr; gap: 30px; }
+      .hero-copy { max-width: 420px; margin-left: auto; }
+      .services-grid, .project-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-layout { grid-template-columns: 1fr; gap: 35px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 36px, 1240px); }
+      .section { padding-block: 78px; }
+      .brand strong { font-size: 18px; }
+      .nav-action { display: none; }
+      .hero { min-height: 88svh; padding-top: 125px; }
+      .hero-meta span:last-child, .hero-foot span:first-child { display: none; }
+      .hero-content { padding-block: 70px; }
+      h1 { font-size: clamp(4rem, 16vw, 6.5rem); }
+      .hero-art { top: 18%; right: -14%; width: 75vw; opacity: .55; }
+      .hero-copy { margin-left: 0; }
+      .services-grid, .project-grid, .process-grid, .two-col, .form-row { grid-template-columns: 1fr; }
+      .card { padding: 22px; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="QUANX Studios home"><strong>QUANX</strong><span class="mono">STUDIOS</span></a>
+      <nav class="navlinks mono" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-action" href="tel:+21620332562">+216 20 332 562</a>
+        <button class="menu-toggle mono" id="menuToggle" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+      </div>
+    </div>
+  </header>
+  <nav class="menu-panel" id="menuPanel" aria-label="Mobile navigation">
+    <a href="#home">01 — Home</a><a href="#services">02 — Services</a><a href="#portfolio">03 — Portfolio</a><a href="#about">04 — About Studio</a><a href="#contact">05 — Start a Project</a>
+    <p class="mono muted">QUANX STUDIOS · +216 20 332 562</p>
+  </nav>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-art" aria-hidden="true"><div class="orb"></div><div class="orb-core"></div></div>
+      <div class="hero-meta mono"><span>QUANX STUDIOS · DIGITAL ENGINEERING</span><a href="tel:+21620332562">+216 20 332 562</a></div>
+      <div class="hero-content">
+        <h1>Engineering<br>the <span>digital</span><br>future.</h1>
+        <div class="hero-copy">
+          <p>We design, develop, and scale intelligent digital solutions that empower businesses to grow and innovate.</p>
+          <div class="hero-buttons">
+            <a class="button primary" href="#contact">Start a Project&nbsp; ↗</a>
+            <a class="button" href="https://wa.me/21620332562?text=Hello%20QUANX%20STUDIOS%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">WhatsApp Studio</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot mono"><span>SOFTWARE · WEB · MOBILE · AI · GROWTH · BRANDING</span><span>01 / 06 <span class="amber">↓</span></span></div>
+    </section>
+
+    <section class="statement section" id="about">
+      <div class="wrap">
+        <div class="mono eyebrow">01 · STUDIO PHILOSOPHY</div>
+        <p>We combine full-stack software engineering, autonomous AI systems, and considered visual craft into digital platforms built to endure.</p>
+        <a class="mono amber" href="#contact">Meet your engineering partner ↗</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="services">
+      <div class="section-head">
+        <div class="mono eyebrow">02 · CORE CAPABILITIES</div>
+        <h2>Built for scale.</h2>
+        <p>Every discipline is architected for performance, security, and measurable business outcomes.</p>
+      </div>
+      <div class="grid services-grid">
+        <article class="card"><div class="card-top mono"><span class="amber">ENTERPRISE.CORE</span><span class="muted">01</span></div><h3>Software Development</h3><p>Custom software, business platforms, SaaS architectures, and APIs engineered for scale.</p><div class="tags"><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">PostgreSQL</span></div></article>
+        <article class="card"><div class="card-top mono"><span class="amber">WEB.ENGINE</span><span class="muted">02</span></div><h3>Web Development</h3><p>Modern websites, interactive experiences, dashboards, and advanced web platforms.</p><div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">GSAP</span></div></article>
+        <article class="card"><div class="card-top mono"><span class="amber">MOBILE.NATIVE</span><span class="muted">03</span></div><h3>Mobile Applications</h3><p>Powerful Android and iOS applications with native performance, secure access, and real-time sync.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">React Native</span><span class="tag">Swift</span></div></article>
+        <article class="card"><div class="card-top mono"><span class="amber">AI.AUTOMATION</span><span class="muted">04</span></div><h3>AI &amp; Automation</h3><p>Intelligent agents, document workflows, custom search, and business process automation.</p><div class="tags"><span class="tag">Python</span><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Webhooks</span></div></article>
+        <article class="card"><div class="card-top mono"><span class="amber">GROWTH.FUNNEL</span><span class="muted">05</span></div><h3>Digital Marketing</h3><p>Social media, paid campaigns, technical SEO, and measurable growth strategies.</p><div class="tags"><span class="tag">Meta Ads</span><span class="tag">Google Ads</span><span class="tag">GA4</span></div></article>
+        <article class="card"><div class="card-top mono"><span class="amber">DESIGN.BRAND</span><span class="muted">06</span></div><h3>Branding &amp; UI/UX</h3><p>Distinctive identities, scalable design systems, and thoughtful product experiences.</p><div class="tags"><span class="tag">Figma</span><span class="tag">Design Systems</span><span class="tag">3D Motion</span></div></article>
+      </div>
+    </section>
+
+    <section class="section wrap principles">
+      <div class="section-head"><div class="mono eyebrow">03 · ENGINEERING PILLARS</div><h2>Precision over noise.</h2></div>
+      <div class="grid two-col">
+        <article class="card"><div class="mono amber">MODERN_STACK</div><h3>Innovative Technology</h3><p>Full-stack engineering, AI automation, and interactive web systems built on modern frameworks.</p></article>
+        <article class="card"><div class="mono amber">BESPOKE_UI</div><h3>Premium Design</h3><p>Precision typography, purposeful motion, and clean interfaces engineered for credibility.</p></article>
+        <article class="card"><div class="mono amber">HARDENED_CORE</div><h3>Performance &amp; Security</h3><p>Careful validation, clean accessibility, and fast loading across devices.</p></article>
+        <article class="card"><div class="mono amber">DEDICATED_SLA</div><h3>Long-Term Support</h3><p>Proactive maintenance, iterative feature releases, and ongoing technical partnership.</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="portfolio">
+      <div class="section-head"><div class="mono eyebrow">04 · STUDIO BLUEPRINTS</div><h2>Architectural concepts.</h2><p>Explore concepts across software, commerce, mobile, marketing, and branding.</p></div>
+      <div class="filter-row" id="filters" aria-label="Filter portfolio projects"></div>
+      <div class="grid project-grid" id="projects"></div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-head"><div class="mono eyebrow">05 · DELIVERY PIPELINE</div><h2>From discovery to scale.</h2></div>
+      <div class="grid process-grid">
+        <article class="card"><div class="mono amber">STAGE 01</div><h3>Discovery</h3><p>Align on goals, constraints, and technical scope.</p></article>
+        <article class="card"><div class="mono amber">STAGE 02</div><h3>Strategy</h3><p>Define system architecture, roadmap, and growth plan.</p></article>
+        <article class="card"><div class="mono amber">STAGE 03</div><h3>Design</h3><p>Shape the brand, design system, and interactive experience.</p></article>
+        <article class="card"><div class="mono amber">STAGE 04</div><h3>Development</h3><p>Build and test the platform, APIs, and integrations.</p></article>
+        <article class="card"><div class="mono amber">STAGE 05</div><h3>Launch</h3><p>Deploy, verify, and prepare your product for the world.</p></article>
+        <article class="card"><div class="mono amber">STAGE 06</div><h3>Growth &amp; Support</h3><p>Iterate, scale campaigns, and keep improving.</p></article>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="wrap contact-layout">
+        <div>
+          <div class="mono eyebrow">06 · DIRECT STUDIO</div>
+          <h2 class="page-title">Let&rsquo;s engineer your vision.</h2>
+          <p class="muted">Tell us about your project or reach QUANX STUDIOS directly.</p>
+          <div class="contact-details">
+            <a href="tel:+21620332562"><span class="mono amber">DIRECT PHONE</span><br>+216 20 332 562</a>
+            <a href="https://wa.me/21620332562" target="_blank" rel="noopener noreferrer"><span class="mono amber">WHATSAPP</span><br>wa.me/21620332562 ↗</a>
+          </div>
+        </div>
+        <form id="contactForm">
+          <div class="mono muted">PROJECT BRIEF · CONTACT REQUEST</div>
+          <div class="form-row">
+            <label>Full Name *<input name="name" autocomplete="name" required minlength="2" placeholder="Your name"></label>
+            <label>Email Address *<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label>
+          </div>
+          <label>Service Required
+            <select name="service">
+              <option>Software Development</option><option>Web Development</option><option>Mobile Applications</option><option>AI Solutions &amp; Business Automation</option><option>Digital Marketing</option><option>Branding &amp; UI/UX Design</option>
+            </select>
+          </label>
+          <label>Project Scope &amp; Goals *<textarea name="description" required minlength="10" placeholder="Tell us about your platform, timeline, and objectives..."></textarea></label>
+          <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+          <div class="hero-buttons"><button class="button primary" type="submit">Prepare WhatsApp Brief ↗</button><a class="button" href="https://wa.me/21620332562" target="_blank" rel="noopener noreferrer">Open WhatsApp</a></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <div><a class="brand" href="#home"><strong>QUANX</strong><span class="mono">STUDIOS</span></a><div class="mono" style="margin-top:8px">SOFTWARE · AI · WEB · GROWTH</div></div>
+      <div class="mono">© <span id="year"></span> QUANX STUDIOS · <a class="amber" href="tel:+21620332562">+216 20 332 562</a></div>
+    </div>
+  </footer>
+
+  <dialog id="projectDialog">
+    <div class="dialog-head"><span class="mono amber" id="dialogCategory"></span><button class="icon-button" id="closeDialog" aria-label="Close dialog">×</button></div>
+    <h2 class="serif" id="dialogTitle"></h2><p class="muted" id="dialogDescription"></p>
+    <div class="tags" id="dialogTags"></div>
+    <p style="margin-top:24px"><a class="button primary" id="dialogContact" href="#contact">Discuss a similar project ↗</a></p>
+  </dialog>
+
+  <script>
+    const projects = [
+      { title: "Modular Enterprise Operations Core", category: "Software", description: "A multi-tenant SaaS concept with real-time telemetry, role-based access, and workflow automation.", tags: ["SaaS", "TypeScript", "PostgreSQL"] },
+      { title: "Headless Luxury Commerce Engine", category: "E-commerce", description: "A high-speed storefront concept for immersive product discovery and streamlined mobile checkout.", tags: ["Commerce", "Performance UX", "Analytics"] },
+      { title: "Decentralized Asset & Governance Portal", category: "Web3", description: "A dashboard concept with wallet-ready flows, transparent on-chain feeds, and security-minded patterns.", tags: ["Web3 UI", "Smart Contracts", "Security"] },
+      { title: "Cross-Platform FinTech Companion", category: "Mobile", description: "An iOS and Android app concept combining secure access, instant notifications, and an AI assistant.", tags: ["iOS & Android", "AI", "Offline Sync"] },
+      { title: "Full-Funnel Performance Growth System", category: "Marketing", description: "An acquisition framework that connects technical SEO, paid media, conversion pages, and attribution.", tags: ["Paid Media", "SEO", "CRO"] },
+      { title: "Kinetic Tech Brand & Design System", category: "Branding", description: "A visual identity blueprint spanning a geometric mark, design tokens, and motion guidelines.", tags: ["Identity", "Design System", "Motion"] }
+    ];
+    const filters = ["All", ...new Set(projects.map(project => project.category))];
+    let activeFilter = "All";
+    const filtersEl = document.getElementById("filters");
+    const projectsEl = document.getElementById("projects");
+    const dialog = document.getElementById("projectDialog");
+
+    function renderProjects() {
+      filtersEl.innerHTML = filters.map(category =>
+        `<button class="filter${category === activeFilter ? " active" : ""}" type="button" aria-pressed="${category === activeFilter}" data-filter="${category}">${category}</button>`
+      ).join("");
+      projectsEl.innerHTML = projects
+        .filter(project => activeFilter === "All" || project.category === activeFilter)
+        .map((project, index) => `
+          <article class="card project">
+            <div class="card-top mono"><span class="amber">${project.category}</span><span class="muted">CONCEPT 0${index + 1}</span></div>
+            <h3>${project.title}</h3><p>${project.description}</p>
+            <div class="tags">${project.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+            <button class="button inspect" type="button" data-title="${project.title}">Inspect Blueprint ↗</button>
+          </article>`).join("");
+      filtersEl.querySelectorAll("[data-filter]").forEach(button => {
+        button.addEventListener("click", () => { activeFilter = button.dataset.filter; renderProjects(); });
+      });
+      projectsEl.querySelectorAll(".inspect").forEach(button => {
+        button.addEventListener("click", () => {
+          const project = projects.find(item => item.title === button.dataset.title);
+          document.getElementById("dialogCategory").textContent = `${project.category} · STUDIO CONCEPT`;
+          document.getElementById("dialogTitle").textContent = project.title;
+          document.getElementById("dialogDescription").textContent = project.description;
+          document.getElementById("dialogTags").innerHTML = project.tags.map(tag => `<span class="tag">${tag}</span>`).join("");
+          document.getElementById("dialogContact").href = `https://wa.me/21620332562?text=${encodeURIComponent(`Hello QUANX STUDIOS, I am interested in a project similar to "${project.title}".`)}`;
+          dialog.showModal();
+        });
+      });
+    }
+    renderProjects();
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const menuPanel = document.getElementById("menuPanel");
+    menuToggle.addEventListener("click", () => {
+      const open = menuPanel.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.textContent = open ? "Close" : "Menu";
+    });
+    menuPanel.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      menuPanel.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "Menu";
+    }));
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const message = `Hello QUANX STUDIOS, my name is ${data.get("name")} (${data.get("email")}). I am interested in ${data.get("service")}. Project details: ${data.get("description")}`;
+      document.getElementById("formMessage").textContent = "Opening WhatsApp with your project brief…";
+      window.open(`https://wa.me/21620332562?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
